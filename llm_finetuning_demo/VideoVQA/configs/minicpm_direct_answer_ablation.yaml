@@ -1,0 +1,39 @@
+dataset:
+  annotations: /data/wenjt/vid-ops/datasets/VideoEspresso-OfficialTrain1k-v1/manifest/official_train_1k.jsonl
+  image_root: /data/wenjt/vid-ops/datasets/VideoEspresso-OfficialTrain1k-v1/core_frames
+
+output:
+  experiment_root: /data/wenjt/vid-ops/experiments/VIDEOESPRESSO-MINICPM-V26-DIRECT-ANSWER-SFT-ABLATION-20260831
+
+model:
+  backend: minicpm_v2_6
+  base_model: /data/wenjt/llm_models/MiniCPM-V-2_6
+  backend_options:
+    max_slice_nums: 1
+    max_input_length: 6144
+
+training:
+  workflow: direct_answer_sft
+  gpus: [6]
+  generation_gpus: [6, 7, 8]
+  direct_answer_epochs: 1
+  direct_answer_lr: 1.0e-5
+  lora_r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  grad_accum: 4
+  max_grad_norm: null
+  optimizer_device: cpu
+  seed: 20260831
+
+evaluation:
+  name: official500
+  annotations: /data/wenjt/vid-ops/datasets/VideoEspresso-Official500-v1/manifest/official_500.jsonl
+  image_root: /data/wenjt/vid-ops/datasets/VideoEspresso-Official500-v1/core_frames
+  gpus: [6, 7, 8]
+  run_base: false
+  run_route_a: false
+  run_direct_answer_sft: true
+  answer_max_new_tokens: 256
+runtime:
+  python: /data/wenjt/conda_envs/videoespresso-common/bin/python

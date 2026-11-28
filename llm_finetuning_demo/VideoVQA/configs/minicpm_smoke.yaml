@@ -1,0 +1,27 @@
+dataset:
+  annotations: /data/wenjt/vid-ops/datasets/VideoEspresso-OfficialTrain1k-v1/manifest/official_train_1k.jsonl
+  image_root: /data/wenjt/vid-ops/datasets/VideoEspresso-OfficialTrain1k-v1/core_frames
+output:
+  experiment_root: /data/wenjt/vid-ops/experiments/VIDEOESPRESSO-MINICPM-V26-TRAIN1K-SMOKE1-20260823
+model:
+  backend: minicpm_v2_6
+  base_model: /data/wenjt/llm_models/MiniCPM-V-2_6
+  backend_options:
+    max_slice_nums: 1
+    max_input_length: 6144
+training:
+  gpus: [2]
+  epochs: 1
+  stage1_lr: 2.0e-5
+  lora_r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  grad_accum: 1
+  max_grad_norm: null
+  optimizer_device: cpu
+  seed: 20260823
+  smoke:
+    stage: stage1
+    max_updates: 1
+runtime:
+  python: /data/wenjt/conda_envs/videoespresso-common/bin/python

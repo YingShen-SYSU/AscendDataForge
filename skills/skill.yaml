@@ -1,0 +1,121 @@
+name: ascend-data-forge
+display_name: 多模态数据处理框架
+description: |
+  基于 Ray Data 的分布式多模态数据处理框架，支持文本、图像、视频、音频等多种数据类型的
+  清洗、过滤、筛选、增强、格式化、去重和生成。适用于大规模数据集的预处理和质量控制。
+
+version: 0.1.0
+author: Multimodal Processing Framework
+license: Apache-2.0
+
+# 运行环境要求
+runtime:
+  python: ">=3.8"
+  dependencies:
+    - ray[data]>=2.0.0
+    - numpy>=1.21.0
+    - pydantic>=1.8.0
+    - PyYAML>=6.0
+    - jsonschema>=4.0.0
+    - Pillow>=8.0.0
+    - librosa>=0.9.0
+    - opencv-python>=4.5.0
+    - tqdm>=4.60.0
+
+# 入口点配置
+entry_point:
+  module: multimodal_data_processor
+  function_tools: function_tools.json
+  function_tools_openai: function_tools_openai.json
+
+# 支持的操作分类
+categories:
+  loading:
+    name: 数据加载
+    description: 从各种数据源加载多模态数据
+  saving:
+    name: 数据保存
+    description: 将处理后的数据保存到各种格式
+  cleaning:
+    name: 数据清洗
+    description: 清理和修复数据质量问题
+  filtering:
+    name: 数据过滤
+    description: 基于规则或模型过滤数据
+  augmentation:
+    name: 数据增强
+    description: 扩充数据集，提高数据多样性
+  formatting:
+    name: 格式化
+    description: 统一数据格式和结构
+  deduplication:
+    name: 去重
+    description: 检测和移除重复数据
+  generation:
+    name: 数据生成
+    description: 生成合成数据
+  selection:
+    name: 数据选择
+    description: 基于特定条件选择数据子集
+  aggregation:
+    name: 聚合
+    description: 汇总和统计数据
+  grouping:
+    name: 分组
+    description: 按条件对数据进行分组
+  mapping:
+    name: 映射
+    description: 字段映射和转换
+  common:
+    name: 通用操作
+    description: 通用辅助操作
+
+# 支持的数据模态
+modalities:
+  - text:
+      name: 文本
+      formats: [json, jsonl, csv, txt]
+  - image:
+      name: 图像
+      formats: [jpg, jpeg, png, bmp, webp]
+  - audio:
+      name: 音频
+      formats: [wav, mp3, flac, ogg]
+  - video:
+      name: 视频
+      formats: [mp4, avi, mov, mkv, webm]
+
+# 能力声明
+capabilities:
+  distributed_processing: true
+  multimodal: true
+  checkpointing: true
+  tracking: true
+  pipeline_visualization: false
+  auto_optimization: true
+
+# 工具函数列表
+tools:
+  - list_operations
+  - describe_operation
+  - validate_pipeline_config
+  - execute_pipeline
+  - resume_pipeline
+  - get_tracking_report
+  - get_data_stats
+
+# 使用提示
+hints:
+  workflow: |
+    1. 使用 list_operations 查看可用操作
+    2. 使用 describe_operation 了解具体操作参数
+    3. 使用 get_data_stats 了解输入数据结构
+    4. 使用 validate_pipeline_config 验证配置
+    5. 使用 execute_pipeline 执行处理
+    6. 使用 get_tracking_report 查看执行结果
+  
+  best_practices: |
+    - 始终在 execute_pipeline 之前调用 validate_pipeline_config
+    - 大型数据集建议启用 checkpointing
+    - 使用 tracking 功能监控数据变化
+    - 复杂 pipeline 建议分阶段验证

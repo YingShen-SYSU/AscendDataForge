@@ -1,0 +1,34 @@
+# Core runtime
+torch>=2.0.0
+transformers>=4.40.0
+accelerate>=0.28.0
+datasets>=2.14.0
+pyyaml>=6.0
+tqdm>=4.65.0
+numpy>=1.24.0
+pandas>=2.0.0
+pyarrow>=14.0.0
+
+# LLM fine-tuning stack
+trl>=0.8.0
+peft>=0.11.0
+
+# Model weights and runtime support
+bitsandbytes>=0.43.0
+
+# Distributed computing
+ray[data]>=2.9.0
+
+# Optional dependencies (uncomment if needed)
+# wandb  # For experiment tracking
+# tensorboard  # For logging
+# flash-attn  # For flash attention (requires specific CUDA version)
+
+# Local package: AscendDataForge from parent directory
+-e ..
+
+# Notes:
+# - Install with: pip install -r requirements.txt
+# - For CUDA support, ensure you have compatible PyTorch version installed
+# - bitsandbytes requires a CUDA-capable GPU for 8-bit optimizers
+# - If CUDA is unavailable, you may need to install CPU-only PyTorch

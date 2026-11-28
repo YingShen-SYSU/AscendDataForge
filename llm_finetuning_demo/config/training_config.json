@@ -1,0 +1,17 @@
+{
+  "model_name": "Qwen/Qwen3-0.6B",
+  "num_epochs": 3,
+  "batch_size": 4,
+  "gradient_accumulation_steps": 8,
+  "learning_rate": 2e-4,
+  "max_seq_length": 2048,
+  "lora_r": 16,
+  "lora_alpha": 32,
+  "lora_dropout": 0.05,
+  "warmup_ratio": 0.1,
+  "weight_decay": 0.01,
+  "bf16": true,
+  "gradient_checkpointing": true,
+  "save_steps": 100,
+  "logging_steps": 10
+}

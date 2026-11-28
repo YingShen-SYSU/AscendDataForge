@@ -1,0 +1,32 @@
+global:
+  logging_level: info
+  temp_dir: ./temp
+  cache_dir: ./cache
+
+pipeline:
+  operations:
+    - name: text_loading
+      params:
+        data_paths:
+          - "./data/sample_train.jsonl"
+        format: "jsonl"
+
+    - name: quality_based_filter
+      params:
+        quality_threshold: 0.5
+
+    - name: token_count_mapping
+      params:
+        text_field: "messages"
+        tokenizer: "whitespace"
+        token_count_field: "token_count"
+        print_stats: true
+
+    - name: text_saving
+      params:
+        output_path: "./data/processed/train_processed.jsonl"
+        format: "jsonl"
+
+resources:
+  cpu: 2
+  memory: 4GB

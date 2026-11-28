@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "reference_text": "The quick brown fox jumps over the lazy dog",
+    "input_text": "The quick brown fox jumps over the lazy dog",
+    "category": "test"
+  },
+  {
+    "id": 2,
+    "reference_text": "A beautiful sunset over the mountains",
+    "input_text": "A beautiful sunset over the mountains",
+    "category": "test"
+  },
+  {
+    "id": 3,
+    "reference_text": "Machine learning is transforming the world",
+    "input_text": "Machine learning is transforming the world",
+    "category": "demo"
+  },
+  {
+    "id": 4,
+    "reference_text": "The cat sat on the mat",
+    "input_text": "The cat is sitting on the mat",
+    "category": "test"
+  },
+  {
+    "id": 5,
+    "reference_text": "Today is a sunny day",
+    "input_text": "Today is a sunny day",
+    "category": "demo"
+  }
+]

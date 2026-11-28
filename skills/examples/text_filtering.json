@@ -1,0 +1,81 @@
+{
+  "name": "文本过滤与清洗 Pipeline",
+  "description": "演示文本数据的清洗、过滤、增强和去重流程",
+  "config": {
+    "pipeline": {
+      "operations": [
+        {
+          "name": "text_loading",
+          "params": {
+            "data_paths": ["./data/corpus.jsonl"],
+            "format": "jsonl",
+            "text_field": "text",
+            "batch_size": 1000
+          }
+        },
+        {
+          "name": "remove_repetitions_punctuation",
+          "params": {
+            "max_consecutive_chars": 3,
+            "normalize_punctuation": true,
+            "text_field": "text"
+          }
+        },
+        {
+          "name": "special_char_filter",
+          "params": {
+            "text_field": "text",
+            "max_special_char_ratio": 0.3,
+            "remove_if_exceeded": true
+          }
+        },
+        {
+          "name": "mean_word_length_filter",
+          "params": {
+            "text_field": "text",
+            "min_mean_length": 3,
+            "max_mean_length": 10,
+            "remove_if_out_of_range": true
+          }
+        },
+        {
+          "name": "stemming_lemmatization",
+          "params": {
+            "text_field": "text",
+            "method": "stemming",
+            "language": "english",
+            "output_field": "processed_text"
+          }
+        },
+        {
+          "name": "exact_duplicate_removal",
+          "params": {
+            "text_field": "text",
+            "case_sensitive": false,
+            "ignore_whitespace": true
+          }
+        },
+        {
+          "name": "text_saving",
+          "params": {
+            "output_path": "./data/output/cleaned_corpus",
+            "format": "jsonl",
+            "compression": "gzip",
+            "fields": ["text", "processed_text", "metadata"]
+          }
+        }
+      ]
+    }
+  },
+  "expected_result": {
+    "description": "清洗文本、过滤低质量内容、进行词干提取、去除重复项，保存清洗后的语料",
+    "output_fields": ["text", "processed_text", "metadata"],
+    "quality_improvements": [
+      "移除重复标点",
+      "过滤特殊字符过多的文本",
+      "过滤平均词长异常的文本",
+      "词干提取标准化",
+      "去重"
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "name": "图像处理 Pipeline",
+  "description": "演示图像数据的质量过滤、尺寸调整和增强流程",
+  "config": {
+    "pipeline": {
+      "operations": [
+        {
+          "name": "multi_modal_loading",
+          "params": {
+            "data_paths": ["./data/images"],
+            "modalities": ["image"],
+            "image_extensions": [".jpg", ".jpeg", ".png"]
+          }
+        },
+        {
+          "name": "image_size_filter",
+          "params": {
+            "min_width": 224,
+            "min_height": 224,
+            "max_width": 4096,
+            "max_height": 4096,
+            "remove_invalid": true
+          }
+        },
+        {
+          "name": "image_random_crop",
+          "params": {
+            "size": [224, 224],
+            "scale": [0.8, 1.0],
+            "ratio": [0.75, 1.33]
+          }
+        },
+        {
+          "name": "image_random_flip",
+          "params": {
+            "horizontal": true,
+            "vertical": false,
+            "probability": 0.5
+          }
+        },
+        {
+          "name": "multi_modal_saving",
+          "params": {
+            "output_path": "./data/output/processed_images",
+            "format": "folder",
+            "image_format": "jpg",
+            "quality": 95
+          }
+        }
+      ]
+    }
+  },
+  "expected_result": {
+    "description": "过滤掉不符合尺寸要求的图像，进行随机裁剪和翻转增强，保存处理后的图像",
+    "output_fields": ["image_path", "image_data", "metadata"]
+  }
+}

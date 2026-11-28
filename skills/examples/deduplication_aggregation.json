@@ -1,0 +1,75 @@
+{
+  "name": "数据去重与聚合 Pipeline",
+  "description": "演示数据去重和按类别聚合统计的完整流程",
+  "config": {
+    "pipeline": {
+      "operations": [
+        {
+          "name": "text_loading",
+          "params": {
+            "data_paths": ["./data/articles.json"],
+            "format": "json",
+            "text_field": "content"
+          }
+        },
+        {
+          "name": "exact_duplicate_removal",
+          "params": {
+            "text_field": "content",
+            "case_sensitive": false,
+            "ignore_whitespace": true,
+            "keep": "first"
+          }
+        },
+        {
+          "name": "similarity_based_dedup",
+          "params": {
+            "text_field": "content",
+            "similarity_threshold": 0.85,
+            "algorithm": "minhash",
+            "remove_similar": true
+          }
+        },
+        {
+          "name": "key_value_grouping",
+          "params": {
+            "key_fields": ["category", "author"],
+            "aggregations": {
+              "count": "count(*)",
+              "avg_length": "avg(length(content))",
+              "total_words": "sum(token_count)"
+            },
+            "output_field": "stats"
+          }
+        },
+        {
+          "name": "entity_attribute_aggregation",
+          "params": {
+            "entity_field": "author",
+            "attributes": ["word_count", "read_time"],
+            "operations": ["sum", "avg", "max"],
+            "output_prefix": "author_stats"
+          }
+        },
+        {
+          "name": "text_saving",
+          "params": {
+            "output_path": "./data/output/deduplicated_articles",
+            "format": "json",
+            "fields": ["content", "category", "author", "stats", "author_stats"]
+          }
+        }
+      ]
+    }
+  },
+  "expected_result": {
+    "description": "去除完全重复和相似文档，按类别和作者分组统计，生成聚合报告",
+    "output_fields": ["content", "category", "author", "stats", "author_stats"],
+    "improvements": [
+      "精确去重",
+      "相似度去重 (MinHash)",
+      "分组统计",
+      "作者维度聚合"
+    ]
+  }
+}

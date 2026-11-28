@@ -1,0 +1,27 @@
+[
+  {
+    "id": 1,
+    "input_text": "今天天气很好，我们去公园玩吧",
+    "category": "valid"
+  },
+  {
+    "id": 2,
+    "input_text": "你好你好你好你好好好好好",
+    "category": "repetitive"
+  },
+  {
+    "id": 3,
+    "input_text": "机器学习是人工智能的重要分支",
+    "category": "valid"
+  },
+  {
+    "id": 4,
+    "input_text": "测试测试测试测试测试测试",
+    "category": "highly_repetitive"
+  },
+  {
+    "id": 5,
+    "input_text": "美丽的日出照耀着大地",
+    "category": "valid"
+  }
+]

@@ -1,0 +1,90 @@
+schema_version: 1
+test_mode: false
+seed: 20260713
+work_dir: outputs/reasoningvqa_vg_gldv2
+cache_dir: outputs/reasoningvqa_vg_gldv2/cache
+
+fetch:
+  timeout_seconds: 20
+  retries: 3
+  concurrency: 8
+  metadata_max_bytes: 1500000000
+  image_max_bytes: 40000000
+
+wikidata:
+  endpoint: https://query.wikidata.org/sparql
+  cache_version: wikidata-2026-07-labeled-v2
+
+sources:
+  visual_genome:
+    image_count: 1000
+    min_qa: 1200
+    hop_minima:
+      1: 250
+      2: 250
+      3: 50
+    max_qa_per_image: 3
+    metadata_version: visual-genome-1.2
+    image_url_policy: annotation_url_only
+    metadata:
+      image_data:
+        url: https://homes.cs.washington.edu/~ranjay/visualgenome/data/dataset/image_data.json.zip
+        version: "1.2"
+        digest_policy: record_sha256_after_download
+        sha256: b87a94918cb2ff4d952cf1dfeca0b9cf6cd6fd204c2f8704645653be1163681a
+      objects:
+        url: https://homes.cs.washington.edu/~ranjay/visualgenome/data/dataset/objects.json.zip
+        version: "1.2"
+        digest_policy: record_sha256_after_download
+        sha256: efa456069aedb420b7dabf54f4608c89c78a00de550f1433066e9b6f84fb629c
+      relationships:
+        url: https://homes.cs.washington.edu/~ranjay/visualgenome/data/dataset/relationships.json.zip
+        version: "1.2"
+        digest_policy: record_sha256_after_download
+        sha256: e648867b8087e4aeb10019a959f914e2580909f1c3e50a21b25de8741679182f
+      regions:
+        url: https://homes.cs.washington.edu/~ranjay/visualgenome/data/dataset/region_descriptions.json.zip
+        version: "1.2"
+        digest_policy: record_sha256_after_download
+        sha256: 038382219029c9cb0d7b0308b1d45f7537cf5a47b98f493f6d0e30c8947fb15d
+      question_answers:
+        url: https://homes.cs.washington.edu/~ranjay/visualgenome/data/dataset/question_answers.json.zip
+        version: "1.2"
+        digest_policy: record_sha256_after_download
+        sha256: ba5ef71a5852d9fc7e066a8af05711fce58901b2152e9fd636efdf49fd1fc613
+      selective_images:
+        policy: use_each_image_url_from_image_data_annotation
+
+  gldv2:
+    image_count: 1000
+    min_qa: 1200
+    hop_minima:
+      1: 250
+      2: 250
+      3: 50
+    max_qa_per_image: 3
+    metadata_version: gldv2-clean-train-2020
+    image_url_policy: train_csv_original_url_with_bounded_commons_fallback
+    metadata:
+      train:
+        url: https://s3.amazonaws.com/google-landmark/metadata/train.csv
+        version: gldv2
+        digest_policy: record_sha256_after_download
+        sha256: 7145a591aef7a705c800f1dfdc57bc39289fed99d540dbf9a77c5520c9a82df3
+      train_clean:
+        url: https://s3.amazonaws.com/google-landmark/metadata/train_clean.csv
+        version: gldv2
+        digest_policy: record_sha256_after_download
+        sha256: d353df467a0c4b9825d9b5379ab51e1697e81f65863132cedffabc1ece597ac9
+      train_attribution:
+        url: https://s3.amazonaws.com/google-landmark/metadata/train_attribution.csv
+        version: gldv2
+        digest_policy: record_sha256_after_download
+        sha256: 8f0ae5a36bb4123796903ba7e2defd9cae96ee3f0a183dcc3af9e7cf80712391
+      train_label_to_category:
+        url: https://s3.amazonaws.com/google-landmark/metadata/train_label_to_category.csv
+        version: gldv2
+        digest_policy: record_sha256_after_download
+        sha256: ac603f465eb9edff862d54804c8caa13c18783550273dfa502154615f33d90d7
+      selective_images:
+        policy: use_joined_train_csv_urls_only

@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "text": "This is a normal text without special characters",
+    "category": "valid"
+  },
+  {
+    "id": 2,
+    "text": "This text has <html> tags inside",
+    "category": "has_html"
+  },
+  {
+    "id": 3,
+    "text": "Path example: /usr/local/bin",
+    "category": "has_path"
+  },
+  {
+    "id": 4,
+    "text": "Code snippet: `echo hello`",
+    "category": "has_code"
+  },
+  {
+    "id": 5,
+    "text": "Normal sentence about machine learning",
+    "category": "valid"
+  },
+  {
+    "id": 6,
+    "text": "XML example: <root><item>value</item></root>",
+    "category": "has_xml"
+  }
+]

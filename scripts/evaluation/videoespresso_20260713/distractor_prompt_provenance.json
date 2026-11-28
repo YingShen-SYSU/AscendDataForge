@@ -1,0 +1,59 @@
+{
+  "schema_version": "videoespresso_distractor_prompt_provenance_v1",
+  "purpose": "Document which parts of Route B distractor construction are public VideoEspresso requirements and which parts are local, auditable reconstructions.",
+  "official_public": {
+    "source": {
+      "paper": "https://openaccess.thecvf.com/content/CVPR2025/papers/Han_VideoEspresso_A_Large-Scale_Chain-of-Thought_Dataset_for_Fine-Grained_Video_Reasoning_via_CVPR_2025_paper.pdf",
+      "supplement": "https://openaccess.thecvf.com/content/CVPR2025/supplemental/Han_VideoEspresso_A_Large-Scale_CVPR_2025_supplemental.pdf"
+    },
+    "distractor_requirements": [
+      "Construct three distractors for the correct answer.",
+      "Keep distractors contextually relevant and linguistically similar to the correct answer.",
+      "Make distractors factually inaccurate and mutually distinct.",
+      "Standardize the correct answer and distractors to reduce answer-length bias."
+    ],
+    "judge_model": "GPT-4o"
+  },
+  "unpublished": {
+    "official_prompt_text": true,
+    "official_generation_sampling_parameters": true,
+    "official_generation_call_structure": true,
+    "note": "The public paper and supplement describe the construction requirements but do not publish a byte-exact distractor-generation prompt or complete API parameters."
+  },
+  "local_inference": {
+    "two_stage_prompt_wording": true,
+    "stage_a": "Generate exactly three contextual, structurally similar candidates with three distinct decisive factual inaccuracies, using separate initial-state, later-state, and transition/cause/outcome edit targets. If all audited joint retries fail, materialize the distinct error specifications one candidate at a time.",
+    "stage_b": "Jointly rewrite the original correct reference and all three candidates into length-balanced option texts while preserving the correct meaning, candidate order, and each distractor's stated error; the program carries Stage-A error labels forward unchanged.",
+    "validation": "Require strict schemas, three distinct Stage-A texts, short single-line error descriptions without quotation marks, cross-retry accumulation of individually valid distinct candidates, Stage-B text-only outputs, immutable program-side error-label inheritance, and the disclosed floor-rounded local length-balance formula. The public paper does not publish a numerical length threshold or retry procedure.",
+    "length_balance_contract": {
+      "fraction": 0.5,
+      "minimum_allowed_token_formula": "max(1, floor(longest_option_tokens * fraction))",
+      "strict_minimum_ratio_guarantee": false
+    },
+    "comparability_label": "VideoEspresso-protocol adaptation; not an official prompt reproduction"
+  },
+  "local_substitution": {
+    "official_model": "GPT-4o",
+    "judge_and_generation_model": "deepseek-v4-flash",
+    "reason": "The requested implementation uses DeepSeek for candidate construction, standardization, and semantic judging.",
+    "effect": "Outputs are not directly attributable to the official GPT-4o implementation even when the public decision procedure is preserved."
+  },
+  "prompt_templates": {
+    "stage_a_candidate_generation": {
+      "system_sha256": "81372d2031d01d932c20b88af26e17548b4bb45ac10901ed45fa30525eb075c6",
+      "user_template_sha256": "c019d7b87ed65d67918f4b36632ff1f5a14e443ba6aa751f7dd714c7180d69c1",
+      "bundle_sha256": "764c24bdf9fe486751bee2602f11764442ddb5ef4c4b2b013376d1b33baf1230"
+    },
+    "stage_a_error_materialization": {
+      "system_sha256": "4d2a29298ebad84c633e9896b0124d7c2f212bf74e6d37c815357070001f456b",
+      "user_template_sha256": "bc72ec5662d67d94ae2ff5f3855a0ee6ed84580579ca0dc5cf7da3a6d8d04602",
+      "bundle_sha256": "f1de6a439cf83cfa4a63a75d63671ca814e2214b5f41e770c6809db0e4678428"
+    },
+    "stage_b_joint_standardization": {
+      "system_sha256": "f0e1ce263763e7f175291a87f55081236f1b79014a1e035dc1c86c7e60749e10",
+      "user_template_sha256": "f82728d756c256c6010ed6168bbc9fed2ce2ffecabe3e8d4ca90075d667aa868",
+      "bundle_sha256": "b4f036633a59c3ea45ef8c7de614369ff3bbbec1aba492596859f0958de5e2b8"
+    },
+    "bundle_sha256": "494c88d14eacc41d53122d3ab424482208447671f46c3e9624caeecc5ac747cc"
+  }
+}

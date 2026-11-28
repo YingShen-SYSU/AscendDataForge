@@ -1,0 +1,21 @@
+dataset:
+  annotations: /data/wenjt/vid-ops/datasets/VideoEspresso-OfficialTrain1k-v1/manifest/official_train_1k.jsonl
+  image_root: /data/wenjt/vid-ops/datasets/VideoEspresso-OfficialTrain1k-v1/core_frames
+output:
+  experiment_root: /data/wenjt/vid-ops/experiments/VIDEOESPRESSO-QWEN25VL-TRAIN1K-10UPDATES-20260822
+model:
+  backend: qwen2_5_vl
+  base_model: /data/llm_models/Qwen2.5-VL-7B-Instruct
+training:
+  gpus: [2]
+  stage1_lr: 2.0e-5
+  lora_r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  grad_accum: 1
+  seed: 20260822
+  smoke:
+    stage: stage1
+    max_updates: 10
+runtime:
+  python: /data/wenjt/conda_envs/vid-ops/bin/python

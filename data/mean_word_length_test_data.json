@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "reference_text": "一只狗在公园里跑",
+    "input_text": "一只狗在公园里快乐地奔跑",
+    "category": "test"
+  },
+  {
+    "id": 2,
+    "reference_text": "一只猫坐在垫子上",
+    "input_text": "猫坐在垫子上",
+    "category": "test"
+  },
+  {
+    "id": 3,
+    "reference_text": "红色的车在路上",
+    "input_text": "一辆漂亮的红色跑车在公路上行驶",
+    "category": "demo"
+  },
+  {
+    "id": 4,
+    "reference_text": "你好世界",
+    "input_text": "你好",
+    "category": "short"
+  },
+  {
+    "id": 5,
+    "reference_text": "今天阳光明媚",
+    "input_text": "今天阳光明媚天气很好",
+    "category": "test"
+  }
+]

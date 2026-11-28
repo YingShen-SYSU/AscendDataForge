@@ -1,0 +1,1556 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpsQuality 样例展示</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #fafafa;
+      --surface-strong: #f4f4f5;
+      --ink: #09090b;
+      --muted: #71717a;
+      --soft: #a1a1aa;
+      --line: #e4e4e7;
+      --line-strong: #d4d4d8;
+      --black: #18181b;
+      --white: #ffffff;
+      --green: #047857;
+      --green-bg: #ecfdf5;
+      --amber: #92400e;
+      --amber-bg: #fffbeb;
+      --red: #b91c1c;
+      --red-bg: #fef2f2;
+      --gray: #52525b;
+      --gray-bg: #f4f4f5;
+      --blue: #0369a1;
+      --blue-bg: #eff6ff;
+      --radius: 8px;
+      --shadow: 0 22px 55px rgba(24, 24, 27, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--bg);
+      font-family: "Aptos", "IBM Plex Sans", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.5;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      display: flex;
+      flex-direction: column;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px 72px;
+    }
+
+    .topbar {
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 760;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-mark {
+      width: 22px;
+      height: 22px;
+      border: 1px solid var(--ink);
+      background:
+        linear-gradient(90deg, transparent 46%, var(--ink) 46% 54%, transparent 54%),
+        linear-gradient(transparent 46%, var(--ink) 46% 54%, transparent 54%);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 620;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    .hero {
+      order: 1;
+      padding: 72px 0 42px;
+    }
+
+    .hero-copy {
+      max-width: 760px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 22px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 760;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: var(--line-strong);
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 820px;
+      margin-bottom: 20px;
+      font-size: clamp(42px, 6vw, 68px);
+      line-height: 1;
+      font-weight: 760;
+      letter-spacing: -0.035em;
+      text-wrap: balance;
+    }
+
+    .lead {
+      max-width: 620px;
+      margin-bottom: 24px;
+      color: var(--muted);
+      font-size: clamp(16px, 1.5vw, 18px);
+      text-wrap: pretty;
+    }
+
+    .hero-meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      max-width: 620px;
+      margin-bottom: 26px;
+    }
+
+    .hero-meta-item {
+      min-width: 0;
+      padding: 13px 14px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .hero-meta-item:last-child {
+      border-right: 1px solid var(--line);
+    }
+
+    .hero-meta-item strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--ink);
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .hero-meta-item span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 42px;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 15px;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 720;
+    }
+
+    .button.secondary {
+      border-color: var(--line-strong);
+      background: var(--white);
+      color: var(--ink);
+    }
+
+    .browser {
+      margin-top: 50px;
+      border: 1px solid var(--line-strong);
+      background: var(--white);
+      overflow: hidden;
+    }
+
+    .browser-bar {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-strong);
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: #d4d4d8;
+    }
+
+    .browser-url {
+      margin-left: 8px;
+      color: var(--soft);
+      font-family: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+      font-size: 11px;
+    }
+
+    .browser-body {
+      display: grid;
+      grid-template-columns: minmax(280px, 0.38fr) minmax(0, 1fr);
+      min-height: 380px;
+    }
+
+    .browser-sidebar {
+      padding: 24px;
+      border-right: 1px solid var(--line);
+      background: var(--black);
+      color: var(--white);
+    }
+
+    .preview-title {
+      margin-bottom: 8px;
+      font-size: 18px;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+
+    .preview-subtitle {
+      margin-bottom: 18px;
+      color: rgba(255, 255, 255, 0.56);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .preview-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .preview-row {
+      padding: 12px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .preview-label {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .browser-main {
+      display: grid;
+      align-content: start;
+      gap: 16px;
+      padding: 28px;
+      background: var(--surface);
+    }
+
+    .placeholder-heading {
+      margin: 0;
+      color: var(--ink);
+      font-size: 18px;
+      line-height: 1.3;
+    }
+
+    .placeholder-copy {
+      max-width: 720px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .chain-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border: 1px solid var(--line);
+      background: var(--white);
+    }
+
+    .chain-item {
+      min-width: 0;
+      padding: 14px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .chain-item:nth-child(2n) {
+      border-right: 0;
+    }
+
+    .chain-item:nth-last-child(-n + 2) {
+      border-bottom: 0;
+    }
+
+    .chain-item strong {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--ink);
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .chain-item span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .scope-note {
+      display: grid;
+      grid-template-columns: 120px minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .scope-note strong {
+      color: var(--ink);
+      font-size: 13px;
+    }
+
+    .scope-note p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .section {
+      padding: 62px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    #cases {
+      order: 2;
+      padding-top: 48px;
+    }
+
+    #layers {
+      order: 3;
+      padding: 42px 0;
+    }
+
+    #outputs {
+      order: 4;
+      padding: 42px 0;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(280px, 0.55fr);
+      gap: 32px;
+      align-items: end;
+      margin-bottom: 34px;
+    }
+
+    h2 {
+      max-width: 640px;
+      margin-bottom: 0;
+      font-size: clamp(30px, 4vw, 48px);
+      line-height: 1.02;
+      font-weight: 740;
+      letter-spacing: -0.03em;
+      text-wrap: balance;
+    }
+
+    .section-note {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      text-wrap: pretty;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 34px;
+    }
+
+    .step {
+      position: relative;
+      padding-left: 46px;
+    }
+
+    .step-index {
+      position: absolute;
+      left: 0;
+      top: 0;
+      display: inline-flex;
+      width: 30px;
+      height: 30px;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--line-strong);
+      color: var(--muted);
+      font-family: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+      font-size: 13px;
+      font-weight: 720;
+    }
+
+    .step h3 {
+      margin-bottom: 8px;
+      font-size: 17px;
+      letter-spacing: -0.01em;
+    }
+
+    .step p {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    #layers .steps {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    #layers .step {
+      padding: 42px 14px 0 0;
+    }
+
+    #layers .step p {
+      display: none;
+    }
+
+    #layers .section-note,
+    #outputs .section-note {
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .trend-brief {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(300px, 0.65fr);
+      gap: 28px;
+      align-items: start;
+      margin-bottom: 18px;
+      padding: 24px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    #outputs .trend-brief {
+      display: none;
+    }
+
+    #outputs .chart-card {
+      grid-template-columns: minmax(260px, 0.6fr) minmax(0, 1fr);
+      gap: 20px;
+      padding: 22px;
+    }
+
+    #outputs .chart-card p {
+      margin-bottom: 4px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    #outputs .metric-row:nth-child(n + 3) {
+      display: none;
+    }
+
+    #outputs .chart-canvas {
+      min-height: 250px;
+      padding: 16px;
+    }
+
+    .trend-brief h3 {
+      margin-bottom: 12px;
+      font-size: 20px;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    .trend-brief p {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 15px;
+      text-wrap: pretty;
+    }
+
+    .trend-brief-points {
+      display: grid;
+      gap: 12px;
+      padding-left: 22px;
+      border-left: 1px solid var(--line-strong);
+    }
+
+    .trend-brief-point {
+      display: grid;
+      grid-template-columns: 32px minmax(0, 1fr);
+      gap: 12px;
+      align-items: start;
+    }
+
+    .trend-brief-index {
+      color: var(--muted);
+      font-family: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+      font-size: 12px;
+      font-weight: 760;
+    }
+
+    .trend-brief-point strong {
+      display: block;
+      margin-bottom: 3px;
+      font-size: 14px;
+    }
+
+    .trend-brief-point span:last-child {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .chart-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px;
+    }
+
+    .chart-card {
+      display: grid;
+      grid-template-columns: minmax(300px, 0.78fr) minmax(440px, 1.22fr);
+      gap: 28px;
+      align-items: stretch;
+      min-width: 0;
+      padding: 28px;
+      border: 1px solid var(--line);
+      background: var(--white);
+    }
+
+    .chart-card:last-child {
+      border-right: 1px solid var(--line);
+    }
+
+    .chart-card .card-kicker,
+    .chart-card h3,
+    .chart-card p,
+    .chart-card .metric-list {
+      grid-column: 1;
+    }
+
+    .card-kicker,
+    .code {
+      color: var(--muted);
+      font-family: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+      font-size: 11px;
+      letter-spacing: 0;
+    }
+
+    .chart-card h3,
+    .evidence-card h3 {
+      margin: 8px 0 10px;
+      font-size: 20px;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .chart-card p,
+    .evidence-card p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .chart-canvas {
+      display: flex;
+      grid-column: 2;
+      grid-row: 1 / span 4;
+      min-height: 320px;
+      flex-direction: column;
+      justify-content: center;
+      margin: 0;
+      padding: 22px;
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(180deg, rgba(244, 244, 245, 0.72), rgba(255, 255, 255, 0.92));
+    }
+
+    .schema-bars {
+      display: grid;
+      gap: 14px;
+    }
+
+    .schema-row {
+      display: grid;
+      gap: 12px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      background: var(--white);
+    }
+
+    .schema-label {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) max-content;
+      gap: 14px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.35;
+    }
+
+    .schema-label span {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .schema-label strong {
+      color: var(--ink);
+      font-family: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .schema-pair {
+      display: grid;
+      gap: 8px;
+    }
+
+    .schema-bar-line {
+      display: grid;
+      grid-template-columns: 58px minmax(0, 1fr) 58px;
+      gap: 10px;
+      align-items: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .schema-track {
+      position: relative;
+      height: 16px;
+      border: 1px solid var(--line);
+      background: var(--white);
+      overflow: hidden;
+    }
+
+    .schema-fill {
+      display: block;
+      height: 100%;
+    }
+
+    .schema-fill.before {
+      background: #a1a1aa;
+    }
+
+    .schema-fill.after {
+      background: var(--green);
+    }
+
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .legend-key {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-swatch {
+      width: 16px;
+      height: 8px;
+      background: var(--ink);
+    }
+
+    .legend-swatch.before {
+      background: #a1a1aa;
+    }
+
+    .legend-swatch.after {
+      background: var(--green);
+    }
+
+    .line-chart {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    .line-chart text {
+      fill: var(--muted);
+      font-family: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+      font-size: 12px;
+    }
+
+    .line-chart .grid {
+      stroke: var(--line);
+      stroke-width: 1;
+    }
+
+    .line-chart .axis {
+      stroke: var(--line-strong);
+      stroke-width: 1;
+    }
+
+    .line-chart .trend {
+      fill: none;
+      stroke: var(--ink);
+      stroke-width: 3;
+      stroke-linejoin: round;
+    }
+
+    .line-chart .point {
+      fill: var(--white);
+      stroke: var(--ink);
+      stroke-width: 2.5;
+    }
+
+    .line-chart .baseline-point {
+      fill: var(--ink);
+    }
+
+    .metric-list {
+      display: grid;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .metric-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) max-content;
+      gap: 12px;
+      align-items: baseline;
+      padding: 9px 0;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .metric-row > span:first-child {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .metric-value {
+      color: var(--ink);
+      font-family: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+      font-weight: 760;
+      white-space: nowrap;
+    }
+
+    .evidence-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      border: 0;
+      background: transparent;
+    }
+
+    .evidence-card {
+      min-width: 0;
+      padding: 18px;
+      border: 1px solid var(--line);
+      background: var(--white);
+    }
+
+    .evidence-card:nth-child(2n) {
+      border-right: 1px solid var(--line);
+    }
+
+    .evidence-card:nth-last-child(-n + 2) {
+      border-bottom: 1px solid var(--line);
+    }
+
+    #cases .evidence-card:first-child,
+    #cases .evidence-card:last-child {
+      grid-column: span 2;
+    }
+
+    #cases .evidence-card p {
+      margin-bottom: 12px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    #cases .evidence-card h3 {
+      margin-bottom: 8px;
+      font-size: 18px;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+
+    #cases .metric-list {
+      margin-top: 12px;
+    }
+
+    #cases .metric-row {
+      padding: 8px 0;
+      font-size: 12px;
+    }
+
+    #cases .metric-row:nth-child(n + 3) {
+      display: none;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
+      padding: 4px 8px;
+      border: 1px solid currentColor;
+      color: var(--gray);
+      background: var(--gray-bg);
+      font-size: 11px;
+      font-weight: 760;
+      white-space: nowrap;
+    }
+
+    .status.check {
+      color: var(--green);
+      background: var(--green-bg);
+    }
+
+    .status.impact {
+      color: var(--amber);
+      background: var(--amber-bg);
+    }
+
+    .status.blocked {
+      color: var(--red);
+      background: var(--red-bg);
+    }
+
+    .status.na {
+      color: var(--gray);
+      background: var(--gray-bg);
+    }
+
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .media-grid.single {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    figure {
+      margin: 0;
+    }
+
+    figure img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border: 1px solid var(--line);
+      background: var(--surface-strong);
+    }
+
+    figcaption {
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .text-sample {
+      margin: 10px 0;
+      padding: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .text-sample strong {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .text-sample p {
+      margin: 0;
+      color: var(--ink);
+      font-size: 13px;
+    }
+
+    .matrix-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      background: var(--white);
+    }
+
+    table {
+      width: 100%;
+      min-width: 1660px;
+      border-collapse: separate;
+      border-spacing: 0;
+      table-layout: fixed;
+    }
+
+    th,
+    td {
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      vertical-align: middle;
+    }
+
+    th:last-child,
+    td:last-child {
+      border-right: 0;
+    }
+
+    tr:last-child td,
+    tr:last-child th {
+      border-bottom: 0;
+    }
+
+    thead th {
+      position: sticky;
+      top: 52px;
+      z-index: 3;
+      padding: 13px 10px;
+      background: var(--black);
+      color: var(--white);
+      font-size: 11px;
+      line-height: 1.2;
+      text-align: left;
+    }
+
+    tbody th {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      width: 240px;
+      padding: 12px;
+      background: var(--surface);
+      text-align: left;
+    }
+
+    td {
+      height: 58px;
+      padding: 8px;
+      text-align: center;
+      background: var(--white);
+    }
+
+    .op-name {
+      display: block;
+      font-size: 13px;
+      font-weight: 740;
+      overflow-wrap: anywhere;
+    }
+
+    .op-family {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .metric-code {
+      display: block;
+      margin-top: 6px;
+      color: rgba(255, 255, 255, 0.6);
+      font-family: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+      font-size: 10px;
+      font-weight: 480;
+      overflow-wrap: anywhere;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .footer-note {
+      padding: 22px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 980px) {
+      .section-head,
+      .steps,
+      .chart-grid,
+      .evidence-grid,
+      .hero-meta {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-meta-item {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .hero-meta-item:last-child {
+        border-bottom: 0;
+      }
+
+      .hero {
+        padding-top: 58px;
+      }
+
+      .hero-meta {
+        grid-template-columns: 1fr;
+      }
+
+      #layers .steps,
+      #cases .evidence-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      #outputs .chart-card {
+        grid-template-columns: 1fr;
+      }
+
+      #cases .evidence-card:first-child,
+      #cases .evidence-card:last-child {
+        grid-column: auto;
+      }
+
+      .evidence-card {
+        border-right: 0;
+      }
+
+      .chart-card {
+        grid-template-columns: 1fr;
+        border-right: 1px solid var(--line);
+      }
+
+      .chart-card .chart-canvas {
+        grid-column: 1;
+        grid-row: auto;
+        min-height: 260px;
+      }
+
+      .trend-brief {
+        grid-template-columns: 1fr;
+      }
+
+      .trend-brief-points {
+        padding-left: 0;
+        border-left: 0;
+        border-top: 1px solid var(--line-strong);
+        padding-top: 18px;
+      }
+
+      .browser-body {
+        grid-template-columns: 1fr;
+      }
+
+      .browser-sidebar {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .chain-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .chain-item,
+      .chain-item:nth-child(2n),
+      .chain-item:nth-last-child(-n + 2) {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .chain-item:last-child {
+        border-bottom: 0;
+      }
+
+      .scope-note {
+        grid-template-columns: 1fr;
+      }
+
+      .evidence-card {
+        border-bottom: 1px solid var(--line);
+      }
+
+      .evidence-card:last-child {
+        border-bottom: 0;
+      }
+
+      #cases .evidence-card,
+      #cases .evidence-card:last-child {
+        border: 1px solid var(--line);
+      }
+    }
+
+    @media (max-width: 700px) {
+      .page {
+        padding: 0 16px 54px;
+      }
+
+      .nav {
+        padding: 12px 16px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 58px;
+      }
+
+      #layers .steps,
+      #cases .evidence-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .media-grid {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: clamp(40px, 13vw, 58px);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav" aria-label="主导航">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>OpsQuality</span>
+      </a>
+      <div class="nav-links">
+        <a href="#cases">代表样例</a>
+        <a href="#outputs">输出概览</a>
+        <a href="#layers">评估问题</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top" class="page">
+    <section class="hero" aria-labelledby="dashboard-title">
+      <div class="hero-copy">
+        <div class="eyebrow">operator quality observatory</div>
+        <h1 id="dashboard-title">OpsQuality 样例展示</h1>
+        <p class="lead">
+          用代表样例展示多模态数据 Pipeline 中的关键质量信号：caption 是否可靠、增强是否受控、视频帧是否可追溯，以及 QAE 证据是否能回到具体样本。
+        </p>
+        <div class="hero-meta" aria-label="展示定位">
+          <div class="hero-meta-item">
+            <strong>主展示</strong>
+            <span>图片、增强视图、代表帧和文本片段直接呈现</span>
+          </div>
+          <div class="hero-meta-item">
+            <strong>辅助信息</strong>
+            <span>每张样例只保留少量关键指标，完整解释后置</span>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <a class="button" href="#cases">查看代表样例</a>
+          <a class="button secondary" href="#outputs">查看输出概览</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="layers" class="section" aria-labelledby="layers-title">
+      <div class="section-head">
+        <h2 id="layers-title">重要问题</h2>
+        <p class="section-note">这套评测从 MLLM Post-Training 数据 Pipeline 最容易失真的环节出发，把“数据是否可进入训练”拆成五个可定位的问题。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <span class="step-index">1</span>
+          <h3>数据还能不能被消费</h3>
+          <p>先建立数据合同：字段、样本配对、图像、视频片段、代表帧、caption 和 QAE 三元组必须稳定传递。</p>
+        </div>
+        <div class="step">
+          <span class="step-index">2</span>
+          <h3>样本本意有没有被破坏</h3>
+          <p>清理、规范化和重复移除应降低噪声，而不是改变事实、主体、意图或描述范围。</p>
+        </div>
+        <div class="step">
+          <span class="step-index">3</span>
+          <h3>跨模态关系是否仍成立</h3>
+          <p>图像和文本、视频片段和采样帧、描述单元和事件锚点需要保持可学习的对应关系。</p>
+        </div>
+        <div class="step">
+          <span class="step-index">4</span>
+          <h3>扰动是否受控</h3>
+          <p>增强算子可以改变表面形式，但主体语义、标签关系和下游消费边界必须仍然清楚。</p>
+        </div>
+        <div class="step">
+          <span class="step-index">5</span>
+          <h3>训练监督是否有证据支撑</h3>
+          <p>caption、描述单元、问答和证据引用不只要存在，还要能回到文本、视觉和时间证据来源。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="outputs" class="section" aria-labelledby="outputs-title">
+      <div class="section-head">
+        <h2 id="outputs-title">评测输出概览</h2>
+        <p class="section-note">以下图表用于定位算子阶段中的噪声下降、语义保持和跨模态关系漂移。</p>
+      </div>
+
+      <div class="trend-brief" aria-label="trend 图判读说明">
+        <div>
+          <h3>为什么需要 trend 图</h3>
+          <p>
+            Trend 图的作用不是证明指标天然会随 pipeline 单调变好，而是进行跨模态语义质量漂移评估。MLLM Post-Training 数据 Pipeline 由清洗、增强、采样、描述生成和证据物化等算子串联而成；如果只看最终数据集分数，会掩盖质量变化到底发生在哪个环节。
+          </p>
+        </div>
+        <div class="trend-brief-points">
+          <div class="trend-brief-point">
+            <span class="trend-brief-index">01</span>
+            <span><strong>阶段快照</strong>对同一批样本在每个 stage 后采集质量信号，形成可回放的算子级证据。</span>
+          </div>
+          <div class="trend-brief-point">
+            <span class="trend-brief-index">02</span>
+            <span><strong>漂移定位</strong>观察图文关系、视频-帧关系在清理、遮罩、增强或边缘化后从哪里开始变化。</span>
+          </div>
+          <div class="trend-brief-point">
+            <span class="trend-brief-index">03</span>
+            <span><strong>边界判读</strong>区分语义稳定、预期内变化和非预期漂移，避免把所有分数下降都解释为质量失败。</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="chart-grid">
+        <article class="chart-card">
+          <span class="card-kicker">schema-aligned-text-cleanup-quality.csv</span>
+          <h3>文本清理质量变化</h3>
+          <p>文本清理后，n-gram 重复率从 0.239 降至 0.112，残留未标准化模式从 1.000 降至 0.143；关注点是质量收益来自噪声下降，而不是语义漂移。</p>
+          <div class="metric-list">
+            <div class="metric-row"><span>ngram_repetition_rate_mean</span><span class="metric-value">0.239 -> 0.112</span></div>
+            <div class="metric-row"><span>residual_unstandardized_pattern_rate</span><span class="metric-value">1.000 -> 0.143</span></div>
+            <div class="metric-row"><span>relative improvement</span><span class="metric-value">53.1% / 85.7%</span></div>
+          </div>
+          <div class="chart-canvas" role="img" aria-label="Schema 对齐文本清理 before after 条形图">
+            <div class="schema-bars">
+              <div class="schema-row">
+                <div class="schema-label">
+                  <span>N-gram repetition rate</span>
+                  <strong>improvement 53.1%</strong>
+                </div>
+                <div class="schema-pair">
+                  <div class="schema-bar-line">
+                    <span>before</span>
+                    <span class="schema-track"><span class="schema-fill before" style="width: 23.9322%"></span></span>
+                    <span>0.239</span>
+                  </div>
+                  <div class="schema-bar-line">
+                    <span>after</span>
+                    <span class="schema-track"><span class="schema-fill after" style="width: 11.2309%"></span></span>
+                    <span>0.112</span>
+                  </div>
+                </div>
+              </div>
+              <div class="schema-row">
+                <div class="schema-label">
+                  <span>Residual unstandardized pattern rate</span>
+                  <strong>improvement 85.7%</strong>
+                </div>
+                <div class="schema-pair">
+                  <div class="schema-bar-line">
+                    <span>before</span>
+                    <span class="schema-track"><span class="schema-fill before" style="width: 100%"></span></span>
+                    <span>1.000</span>
+                  </div>
+                  <div class="schema-bar-line">
+                    <span>after</span>
+                    <span class="schema-track"><span class="schema-fill after" style="width: 14.2857%"></span></span>
+                    <span>0.143</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="chart-legend">
+              <span class="legend-key"><span class="legend-swatch before"></span>before</span>
+              <span class="legend-key"><span class="legend-swatch after"></span>after</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="chart-card">
+          <span class="card-kicker">text-image-alignment-trend.csv</span>
+          <h3>文本-图像对齐趋势</h3>
+          <p>该图对应“跨模态关系”：在 Messi 样例图上按当前 image 与当前 caption/text 的 embedding cosine 进行测量。水平翻转的 before 是 mask 产物，Canny 的 before 是 masked + flipped 图像；Canny after 使用同一当前 caption 与 Canny 后图像重新计算 cosine。</p>
+          <div class="metric-list">
+            <div class="metric-row"><span>input / first text ops</span><span class="metric-value">0.627</span></div>
+            <div class="metric-row"><span>remove_stopwords / mask</span><span class="metric-value">0.600 / 0.580</span></div>
+            <div class="metric-row"><span>flip before / after · ratio</span><span class="metric-value">0.580 / 0.578 · 0.998</span></div>
+            <div class="metric-row"><span>canny before / after · ratio</span><span class="metric-value">0.578 / 0.594 · 1.027</span></div>
+          </div>
+          <div class="chart-canvas" role="img" aria-label="文本图像对齐趋势折线图">
+            <svg class="line-chart" viewBox="0 0 640 260" aria-hidden="true">
+              <line class="grid" x1="42" y1="30" x2="600" y2="30"></line>
+              <line class="grid" x1="42" y1="70" x2="600" y2="70"></line>
+              <line class="grid" x1="42" y1="110" x2="600" y2="110"></line>
+              <line class="grid" x1="42" y1="150" x2="600" y2="150"></line>
+              <line class="grid" x1="42" y1="190" x2="600" y2="190"></line>
+              <line class="axis" x1="42" y1="30" x2="42" y2="190"></line>
+              <line class="axis" x1="42" y1="190" x2="600" y2="190"></line>
+              <polyline class="trend" points="42,90 135,90 228,90 321,94 414,97 507,98 600,95"></polyline>
+              <circle class="point baseline-point" cx="42" cy="90" r="5"></circle>
+              <circle class="point" cx="135" cy="90" r="5"></circle>
+              <circle class="point" cx="228" cy="90" r="5"></circle>
+              <circle class="point" cx="321" cy="94" r="5"></circle>
+              <circle class="point" cx="414" cy="97" r="5"></circle>
+              <circle class="point" cx="507" cy="98" r="5"></circle>
+              <circle class="point" cx="600" cy="95" r="5"></circle>
+              <text x="32" y="33" text-anchor="end">1.0</text>
+              <text x="32" y="113" text-anchor="end">0.5</text>
+              <text x="32" y="193" text-anchor="end">0.0</text>
+              <text x="42" y="214" text-anchor="middle">input</text>
+              <text x="228" y="214" text-anchor="middle">text ops</text>
+              <text x="414" y="214" text-anchor="middle">mask</text>
+              <text x="507" y="214" text-anchor="middle">flip</text>
+              <text x="600" y="214" text-anchor="middle">canny</text>
+              <text x="42" y="82" text-anchor="middle">0.627</text>
+              <text x="414" y="89" text-anchor="middle">0.580</text>
+              <text x="507" y="90" text-anchor="middle">0.578</text>
+              <text x="600" y="87" text-anchor="middle">0.594</text>
+            </svg>
+          </div>
+        </article>
+
+        <article class="chart-card">
+          <span class="card-kicker">image-video-alignment-trend.csv</span>
+          <h3>图像-视频对齐趋势</h3>
+          <p>视频片段与采样帧关系在翻转后基本保持，裁剪后轻微下降；Canny 后仍有 0.722。</p>
+          <div class="metric-list">
+            <div class="metric-row"><span>input / flip / crop</span><span class="metric-value">0.949 / 0.947 / 0.912</span></div>
+            <div class="metric-row"><span>image_canny</span><span class="metric-value">0.722</span></div>
+          </div>
+          <div class="chart-canvas" role="img" aria-label="图像视频对齐趋势折线图">
+            <svg class="line-chart" viewBox="0 0 640 260" aria-hidden="true">
+              <line class="grid" x1="42" y1="30" x2="600" y2="30"></line>
+              <line class="grid" x1="42" y1="70" x2="600" y2="70"></line>
+              <line class="grid" x1="42" y1="110" x2="600" y2="110"></line>
+              <line class="grid" x1="42" y1="150" x2="600" y2="150"></line>
+              <line class="grid" x1="42" y1="190" x2="600" y2="190"></line>
+              <line class="axis" x1="42" y1="30" x2="42" y2="190"></line>
+              <line class="axis" x1="42" y1="190" x2="600" y2="190"></line>
+              <polyline class="trend" points="42,38 228,38 414,44 600,75"></polyline>
+              <circle class="point" cx="42" cy="38" r="5"></circle>
+              <circle class="point" cx="228" cy="38" r="5"></circle>
+              <circle class="point" cx="414" cy="44" r="5"></circle>
+              <circle class="point" cx="600" cy="75" r="5"></circle>
+              <text x="32" y="33" text-anchor="end">1.0</text>
+              <text x="32" y="113" text-anchor="end">0.5</text>
+              <text x="32" y="193" text-anchor="end">0.0</text>
+              <text x="42" y="214" text-anchor="middle">input</text>
+              <text x="228" y="214" text-anchor="middle">flip</text>
+              <text x="414" y="214" text-anchor="middle">crop</text>
+              <text x="600" y="214" text-anchor="middle">canny</text>
+              <text x="42" y="30" text-anchor="middle">0.949</text>
+              <text x="228" y="30" text-anchor="middle">0.947</text>
+              <text x="414" y="36" text-anchor="middle">0.912</text>
+              <text x="600" y="67" text-anchor="middle">0.722</text>
+            </svg>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="cases" class="section" aria-labelledby="cases-title">
+      <div class="section-head">
+        <h2 id="cases-title">代表样例</h2>
+        <p class="section-note">利用具体产物说明文本-图像对齐、对象保真度、视觉鲁棒性、视频-图像对齐和 QAE 证据接地的评测结果</p>
+      </div>
+
+      <div class="evidence-grid">
+        <article class="evidence-card">
+          <span class="status check">质量检测</span>
+          <h3>文本-图像对齐评估与对象保真度评估</h3>
+          <p><strong>对象保真度：</strong>Caption 提到的物体是否真的在图中。该卡片同时用 CLIPScore 评估整体文本-图像对齐，并用 CHAIR-style 主体检测检查 caption 是否覆盖且不虚构视觉主体。</p>
+          <div class="media-grid single">
+            <figure>
+              <img src="ops_quality_dashboard_assets/butterfly.jpg" alt="蝴蝶停在绿色叶片上的样例图">
+              <figcaption>caption: A black and white butterfly with red and blue spots on its wings rests on a vibrant green leaf.</figcaption>
+            </figure>
+          </div>
+          <div class="metric-list">
+            <div class="metric-row"><span>image_text.clip_score_mean</span><span class="metric-value">0.679</span></div>
+            <div class="metric-row"><span>chair.subject_mention_rate</span><span class="metric-value">1.000</span></div>
+            <div class="metric-row"><span>chair.subject_mismatch_rate</span><span class="metric-value">0.000</span></div>
+            <div class="metric-row"><span>chair.subject_caption_similarity_mean</span><span class="metric-value">0.917</span></div>
+          </div>
+        </article>
+
+        <article class="evidence-card">
+          <span class="status impact">前后变化</span>
+          <h3>视觉变换一致性评估与鲁棒性评估</h3>
+          <p>视觉变换一致性评估关注 flip 等增强后主体语义是否仍成立；鲁棒性评估关注 embedding drift 和结构相似度，判断扰动是否停留在可解释边界内。</p>
+          <div class="media-grid">
+            <figure>
+              <img src="ops_quality_dashboard_assets/messi_source.jpg" alt="足球运动员增强前样例">
+              <figcaption>增强前 · image-text 0.627</figcaption>
+            </figure>
+            <figure>
+              <img src="ops_quality_dashboard_assets/messi_flip_horizontal.jpg" alt="足球运动员水平翻转样例">
+              <figcaption>水平翻转后 · image-text 0.627</figcaption>
+            </figure>
+          </div>
+          <div class="metric-list">
+            <div class="metric-row"><span>transform.semantic_similarity_before_after</span><span class="metric-value">0.994</span></div>
+            <div class="metric-row"><span>robustness.embedding_drift_mean</span><span class="metric-value">0.006</span></div>
+            <div class="metric-row"><span>robustness.structural_similarity_mean</span><span class="metric-value">0.240</span></div>
+          </div>
+        </article>
+
+        <article class="evidence-card">
+          <span class="status check">质量检测</span>
+          <h3>视频-图像对齐评估</h3>
+          <p>视频-图像对齐评估关注代表帧是否能语义代表对应片段。</p>
+          <div class="media-grid">
+            <figure>
+              <img src="ops_quality_dashboard_assets/megamind_segment_1_frame.jpg" alt="Megamind 第一片段代表帧">
+              <figcaption>seg_0001 / frame 2</figcaption>
+            </figure>
+            <figure>
+              <img src="ops_quality_dashboard_assets/megamind_segment_2_frame.jpg" alt="Megamind 第二片段代表帧">
+              <figcaption>seg_0002 / frame 8</figcaption>
+            </figure>
+          </div>
+          <div class="metric-list">
+            <div class="metric-row"><span>image_video_alignment</span><span class="metric-value">0.722</span></div>
+          </div>
+        </article>
+
+        <article class="evidence-card">
+          <span class="status check">质量检测</span>
+          <h3>视频描述连贯性评估与重复描述检测</h3>
+          <p>连贯性评估关注相邻描述是否围绕同一事件链；重复描述检测关注模板化复述是否过高，避免形成低价值训练监督。</p>
+          <div class="text-sample">
+            <strong>desc_000001</strong>
+            <p>The image depicts an animated character sitting at a table with a glass of wine. The character appears to be in a restaurant or a similar setting...</p>
+          </div>
+          <div class="text-sample">
+            <strong>desc_000002</strong>
+            <p>The image depicts an animated character holding a glass of champagne. The setting appears to be a dimly lit, possibly upscale restaurant or bar...</p>
+          </div>
+          <div class="metric-list">
+            <div class="metric-row"><span>coherence.duplicate_description_rate</span><span class="metric-value">0.923</span></div>
+          </div>
+        </article>
+
+        <article class="evidence-card">
+          <span class="status impact">前后变化</span>
+          <h3>文本噪声污染评估与规范化有效性评估</h3>
+          <p>文本噪声污染评估关注重复词和异常字符是否下降；规范化有效性评估关注日期、标点等格式清理后是否仍保留原始事实描述。</p>
+          <div class="text-sample">
+            <strong>清理前</strong>
+            <p>On 04/12/2025 a black butterfly butterfly with white spots rests rests on a green green leaf!!!</p>
+          </div>
+          <div class="text-sample">
+            <strong>清理后</strong>
+            <p>On 2025-04-12 a black butterfly with white spots rests on a green leaf!</p>
+          </div>
+          <div class="metric-list">
+            <div class="metric-row"><span>schema.ngram_improvement</span><span class="metric-value">0.127</span></div>
+            <div class="metric-row"><span>schema.residual_improvement</span><span class="metric-value">0.857</span></div>
+          </div>
+        </article>
+
+        <article class="evidence-card">
+          <span class="status check">质量检测</span>
+          <h3>QAE 证据可信评估</h3>
+          <p>证据可信评估关注答案是否能被图像、文本和时间证据支撑。</p>
+          <div class="media-grid">
+            <figure>
+              <img src="ops_quality_dashboard_assets/qae_megamind_seg0001_f024.jpg" alt="Megamind 餐厅片段中女子举着香槟杯">
+              <figcaption>seg_0001 / frame 24</figcaption>
+            </figure>
+            <figure>
+              <img src="ops_quality_dashboard_assets/qae_megamind_seg0001_f072.jpg" alt="Megamind 餐厅片段中女子微笑回应">
+              <figcaption>seg_0001 / frame 72</figcaption>
+            </figure>
+            <figure>
+              <img src="ops_quality_dashboard_assets/qae_megamind_seg0002_f042.jpg" alt="Megamind 餐厅片段中戴眼镜男子紧张看向对方">
+              <figcaption>seg_0002 / frame 42</figcaption>
+            </figure>
+            <figure>
+              <img src="ops_quality_dashboard_assets/qae_megamind_seg0002_f084.jpg" alt="Megamind 餐厅片段中戴眼镜男子闭眼回应">
+              <figcaption>seg_0002 / frame 84</figcaption>
+            </figure>
+          </div>
+          <div class="text-sample">
+            <strong>tri_000001 / question</strong>
+            <p>How does the restaurant exchange progress between the woman holding a glass and the man reacting?</p>
+          </div>
+          <div class="text-sample">
+            <strong>tri_000001 / answer</strong>
+            <p>In segment 0001, a woman at a restaurant table holds a champagne glass and smiles, and in segment 0002, a bespectacled man at the same table reacts emotionally, briefly closes his eyes, and speaks or looks surprised.</p>
+          </div>
+          <div class="text-sample">
+            <strong>evidence_refs</strong>
+            <p>image.sample_ids: qae_megamind_seg0001_f024, qae_megamind_seg0001_f072, qae_megamind_seg0002_f042, qae_megamind_seg0002_f084；text.evidence_unit_ids: ev_megamind_restaurant_exchange；temporal.temporal_unit_ids: tmp_megamind_restaurant_exchange。</p>
+          </div>
+          <div class="metric-list">
+            <div class="metric-row"><span>qae.evidence_hit_rate</span><span class="metric-value">1.000</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    
+  </main>
+</body>
+</html>

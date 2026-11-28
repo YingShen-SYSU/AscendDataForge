@@ -1,0 +1,17 @@
+[
+  {
+    "text": "这是一段示例文本数据。",
+    "image": "path/to/image1.jpg",
+    "label": "example"
+  },
+  {
+    "text": "这是另一段示例文本。",
+    "image": "path/to/image2.jpg",
+    "label": "example"
+  },
+  {
+    "text": "多模态数据处理示例。",
+    "image": "path/to/image3.jpg",
+    "label": "example"
+  }
+]

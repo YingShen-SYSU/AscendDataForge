@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1,
+    "text": "这是一段通过验证的正常文本，长度适中。",
+    "image_path": "data/images/butterfly.jpg"
+  },
+  {
+    "id": 2,
+    "text": "This is a valid English text passage for multimodal validation testing.",
+    "image_path": "data/images/fruits.jpg"
+  },
+  {
+    "id": 3,
+    "text": "A",
+    "image_path": "data/images/lena.jpg"
+  },
+  {
+    "id": 4,
+    "text": "这是一个文本长度超过最大限制1000个字符的极端测试用例，用于验证长文本过滤功能是否正常工作。此文本包含大量重复内容以达到超长字符数要求。在实际应用场景中，可能需要过滤掉这类过长或过短的文本内容，以保持数据质量的一致性。因此验证映射操作会检查文本长度是否在指定范围内，并对不符合要求的记录进行过滤处理。",
+    "image_path": "data/images/messi5.jpg"
+  },
+  {
+    "id": 5,
+    "text": "缺少图像路径的记录，需要被过滤掉。",
+    "image_path": ""
+  },
+  {
+    "id": 6,
+    "text": "文本长度正好10个字符，ABCDEFGHIJ",
+    "image_path": "data/images/butterfly.jpg"
+  },
+  {
+    "id": 7,
+    "text": "Very short text",
+    "image_path": "data/images/fruits.jpg"
+  },
+  {
+    "id": 8,
+    "text": "Valid record with existing image file.",
+    "image_path": "data/images/lena.jpg"
+  }
+]

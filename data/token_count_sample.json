@@ -1,0 +1,17 @@
+[
+  {
+    "id": 1,
+    "content": "This is a sample text for token counting test.",
+    "category": "test"
+  },
+  {
+    "id": 2,
+    "content": "Another text with different words to count tokens.",
+    "category": "test"
+  },
+  {
+    "id": 3,
+    "content": "Short.",
+    "category": "demo"
+  }
+]

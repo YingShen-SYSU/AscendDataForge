@@ -1,0 +1,44 @@
+[
+  {
+    "id": 1,
+    "reference_text": "A dog running in the park",
+    "input_text": "A dog is running in the park",
+    "category": "test"
+  },
+  {
+    "id": 2,
+    "reference_text": "A cat sitting on a mat",
+    "input_text": "The cat sits on the mat",
+    "category": "test"
+  },
+  {
+    "id": 3,
+    "reference_text": "A red car on the road",
+    "input_text": "A beautiful red sports car driving on the highway",
+    "category": "demo"
+  },
+  {
+    "id": 4,
+    "reference_text": "Hello world",
+    "input_text": "Hi",
+    "category": "short"
+  },
+  {
+    "id": 5,
+    "reference_text": "The sun is shining today",
+    "input_text": "Today the sun is shining brightly in the clear blue sky",
+    "category": "test"
+  },
+  {
+    "id": 6,
+    "reference_text": "a b c",
+    "input_text": "a b c d e f g h i j k l m n",
+    "category": "extreme"
+  },
+  {
+    "id": 7,
+    "reference_text": "Beautiful sunset over ocean",
+    "input_text": "Beautiful sunset over ocean waves at dusk",
+    "category": "valid"
+  }
+]

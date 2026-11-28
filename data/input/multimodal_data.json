@@ -1,0 +1,12 @@
+[
+  {
+    "id": 1,
+    "text": "Sample text for multimodal processing.",
+    "image_path": "./data/images/1.jpg"
+  },
+  {
+    "id": 2,
+    "text": "Another text sample.",
+    "image_path": "./data/images/2.jpg"
+  }
+]

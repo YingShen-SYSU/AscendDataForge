@@ -1,0 +1,38 @@
+{
+  "name": "基础文本处理 Pipeline",
+  "description": "演示基本的文本数据加载、Token 统计和保存流程",
+  "config": {
+    "pipeline": {
+      "operations": [
+        {
+          "name": "text_loading",
+          "params": {
+            "data_paths": ["./data/token_count_sample.json"],
+            "text_fields": ["content", "text"],
+            "format": "json"
+          }
+        },
+        {
+          "name": "token_count_mapping",
+          "params": {
+            "text_field": "content",
+            "tokenizer": "whitespace",
+            "output_field": "token_count"
+          }
+        },
+        {
+          "name": "text_saving",
+          "params": {
+            "output_path": "./data/output/basic_result",
+            "format": "json",
+            "overwrite": true
+          }
+        }
+      ]
+    }
+  },
+  "expected_result": {
+    "description": "成功加载数据，添加 token_count 字段，保存到 output 目录",
+    "output_fields": ["content", "text", "token_count"]
+  }
+}

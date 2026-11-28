@@ -1,0 +1,29 @@
+[
+  {
+    "id": 1,
+    "text": "This is a sample text for testing multimodal data processing.",
+    "image_path": "data/images/lena.jpg",
+    "audio_path": "data/audios/sample.mp3",
+    "video_path": "data/videos/Megamind.avi",
+    "quality": 0.85,
+    "category": "test"
+  },
+  {
+    "id": 2,
+    "text": "Another sample text with different content for testing.",
+    "image_path": "data/images/fruits.jpg",
+    "audio_path": "data/audios/sample.mp3",
+    "video_path": "data/videos/Megamind.avi",
+    "quality": 0.92,
+    "category": "test"
+  },
+  {
+    "id": 3,
+    "text": "High quality sample for demonstration purposes.",
+    "image_path": "data/images/messi5.jpg",
+    "audio_path": "data/audios/sample.mp3",
+    "video_path": "data/videos/Megamind.avi",
+    "quality": 0.78,
+    "category": "demo"
+  }
+]

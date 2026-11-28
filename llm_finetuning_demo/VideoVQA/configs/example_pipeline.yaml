@@ -1,0 +1,34 @@
+dataset:
+  annotations: /datasets/train20k/manifest.jsonl
+  image_root: /datasets/train20k/core_frames
+
+output:
+  experiment_root: /experiments/route-a-20k-model-x
+
+model:
+  backend: llava_qwen
+  llava_repo: /code/LLaVA-NeXT
+  base_model: /models/model-x
+  vision_tower: /models/siglip-x
+
+training:
+  gpus: [2, 3, 4, 5]
+  epochs: 1
+  stage1_lr: 2.0e-5
+  stage2_lr: 1.0e-5
+  lora_r: 16
+  lora_alpha: 32
+  lora_dropout: 0.1
+  grad_accum: 4
+  model_max_length: 6144
+
+evaluation:
+  annotations: /datasets/official500/manifest.json
+  image_root: /datasets/official500/core_frames
+  name: official500-direct-base
+  gpus: [2, 3, 4, 5]
+  run_base: true
+  run_route_a: true
+
+runtime:
+  python: /data/wenjt/conda_envs/vid-ops/bin/python

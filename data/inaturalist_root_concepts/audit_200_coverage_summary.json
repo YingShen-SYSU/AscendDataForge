@@ -1,0 +1,131 @@
+{
+  "duplicate_answer_count": 354,
+  "extension_candidate_hits": {
+    "claim_counts": {
+      "P18": 249,
+      "P181": 41,
+      "P2974": 3,
+      "P685": 188,
+      "P846": 198
+    },
+    "root_hit_counts": {
+      "P18": 192,
+      "P181": 40,
+      "P2974": 2,
+      "P685": 187,
+      "P846": 198
+    },
+    "root_hit_rates": {
+      "P18": 0.9696969696969697,
+      "P181": 0.20202020202020202,
+      "P2974": 0.010101010101010102,
+      "P685": 0.9444444444444444,
+      "P846": 1.0
+    }
+  },
+  "linked_root_count": 198,
+  "max_hops": 3,
+  "path_count": 1670,
+  "property_hit_distribution": {
+    "path_claim_counts": {
+      "P141": 76,
+      "P171": 1382,
+      "P1843": 406,
+      "P225": 606,
+      "P3151": 582
+    },
+    "path_group_counts": {
+      "conservation": 76,
+      "literal": 1594,
+      "taxonomy": 1382
+    },
+    "root_claim_counts": {
+      "P105": 198,
+      "P141": 76,
+      "P171": 200,
+      "P183": 18,
+      "P1843": 246,
+      "P225": 198,
+      "P3151": 199
+    }
+  },
+  "property_recommendations": [
+    {
+      "decision": "added_to_whitelist_as_optional_final_answer_property",
+      "label": "IUCN conservation status",
+      "property_id": "P141",
+      "reason": "Domain-relevant categorical answer; use fixed/concept choices if coverage is acceptable. Observed root hit rate: 0.3838.",
+      "template": "What is the conservation status of this taxon?"
+    },
+    {
+      "decision": "audit_on_larger_sample_before_adding",
+      "label": "habitat",
+      "property_id": "P2974",
+      "reason": "Good ecology reasoning target, but should only be added if coverage is not sparse. Observed root hit rate: 0.0101.",
+      "template": "What habitat is associated with this taxon?"
+    },
+    {
+      "decision": "keep_but_treat_as_sparse_geography",
+      "label": "endemic to",
+      "property_id": "P183",
+      "reason": "Useful for geography constraints, but current geography coverage is 0.0707; avoid relying on it as the only geography source."
+    },
+    {
+      "decision": "keep_for_linking_exclude_from_question_templates",
+      "label": "iNaturalist taxon ID",
+      "property_id": "P3151",
+      "reason": "Stable linking key, but external IDs are weak ReasoningVQA answers."
+    },
+    {
+      "decision": "do_not_add_as_question_answer_properties",
+      "label": "NCBI taxonomy ID / GBIF taxon ID",
+      "property_id": "P685/P846",
+      "reason": "External IDs may help linking/debugging but would increase non-semantic answer bias."
+    },
+    {
+      "decision": "do_not_add_to_text_qa_whitelist",
+      "label": "image / taxon range map image",
+      "property_id": "P18/P181",
+      "reason": "Media claims are not literal/concept text answers for the current KG QA pipeline."
+    }
+  ],
+  "question_template_policy": {
+    "final_property_ids": [
+      "P141",
+      "P1843",
+      "P225"
+    ],
+    "intermediate_property_ids": [
+      "P171",
+      "P183"
+    ],
+    "linking_only_property_ids": [
+      "P3151"
+    ]
+  },
+  "question_template_usable_path_count": 1088,
+  "random_seed": 42,
+  "rates": {
+    "duplicate_answer_rate": 0.2119760479041916,
+    "geography_coverage": 0.0707070707070707,
+    "link_success_rate": 0.99,
+    "one_hop_path_rate": 1.0,
+    "question_template_usable_rate": 0.651497005988024,
+    "three_hop_path_rate": 1.0,
+    "two_hop_path_rate": 1.0
+  },
+  "requested_sample_size": 200,
+  "root_counts_by_hop": {
+    "1": 198,
+    "2": 198,
+    "3": 198
+  },
+  "sampled_count": 200,
+  "split": "val",
+  "terminal_answer_type_distribution": {
+    "external_id": 582,
+    "fixed": 76,
+    "literal": 1012
+  },
+  "wikidata_resolved_ip": "185.15.58.224"
+}

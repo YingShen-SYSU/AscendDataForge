@@ -1,0 +1,546 @@
+{
+  "video_path": "/home/wenjt/project/mindsdk-referenceapps/AscendDataForge/data/videos/Megamind.avi",
+  "video_duration_sec": 11.261,
+  "video_fps": 23.976,
+  "segments": [
+    {
+      "id": "seg_0001",
+      "segment_id": "seg_0001",
+      "timestamp_range": {
+        "start_sec": 0.0,
+        "end_sec": 6.0
+      },
+      "frame_range": {
+        "start_frame": 0,
+        "end_frame": 6
+      },
+      "duration_sec": 6.0,
+      "partition_mode": "FIXED",
+      "boundary_type": "START",
+      "status": "active"
+    },
+    {
+      "id": "seg_0002",
+      "segment_id": "seg_0002",
+      "timestamp_range": {
+        "start_sec": 6.0,
+        "end_sec": 11.261
+      },
+      "frame_range": {
+        "start_frame": 6,
+        "end_frame": 11
+      },
+      "duration_sec": 5.261,
+      "partition_mode": "FIXED",
+      "boundary_type": "FIXED_WINDOW",
+      "status": "active"
+    }
+  ],
+  "partition_result": {
+    "video_path": "/home/wenjt/project/mindsdk-referenceapps/AscendDataForge/data/videos/Megamind.avi",
+    "partition_mode": "FIXED",
+    "global_metrics": {
+      "total_segments": 2
+    },
+    "partition_details": {
+      "chunk_duration_sec": 6.0,
+      "video_duration_sec": 11.261
+    },
+    "segments": [
+      {
+        "id": "seg_0001",
+        "segment_id": "seg_0001",
+        "timestamp_range": {
+          "start_sec": 0.0,
+          "end_sec": 6.0
+        },
+        "frame_range": {
+          "start_frame": 0,
+          "end_frame": 6
+        },
+        "duration_sec": 6.0,
+        "partition_mode": "FIXED",
+        "boundary_type": "START",
+        "status": "active"
+      },
+      {
+        "id": "seg_0002",
+        "segment_id": "seg_0002",
+        "timestamp_range": {
+          "start_sec": 6.0,
+          "end_sec": 11.261
+        },
+        "frame_range": {
+          "start_frame": 6,
+          "end_frame": 11
+        },
+        "duration_sec": 5.261,
+        "partition_mode": "FIXED",
+        "boundary_type": "FIXED_WINDOW",
+        "status": "active"
+      }
+    ]
+  },
+  "partition_metrics": {
+    "total_segments": 2
+  },
+  "samples": [
+    {
+      "segment_id": "seg_0001",
+      "timestamp_sec": 0.083,
+      "frame_index": 2,
+      "sample_type": "CENTER",
+      "id": "smp_000001",
+      "sample_id": "smp_000001",
+      "frame_path": "/home/wenjt/project/mindsdk-referenceapps/AscendDataForge/data/ops_quality_sample_frames/7822f4c2d0147b6e/smp_000001_2.jpg"
+    },
+    {
+      "segment_id": "seg_0002",
+      "timestamp_sec": 0.334,
+      "frame_index": 8,
+      "sample_type": "CENTER",
+      "id": "smp_000002",
+      "sample_id": "smp_000002",
+      "frame_path": "/home/wenjt/project/mindsdk-referenceapps/AscendDataForge/data/ops_quality_sample_frames/7822f4c2d0147b6e/smp_000002_8.jpg"
+    }
+  ],
+  "sampling_result": {
+    "video_path": "/home/wenjt/project/mindsdk-referenceapps/AscendDataForge/data/videos/Megamind.avi",
+    "sampling_mode": "CENTER",
+    "global_metrics": {
+      "total_segments": 2,
+      "total_samples": 2,
+      "fps": 23.976,
+      "sample_frames_saved": true
+    },
+    "samples": [
+      {
+        "segment_id": "seg_0001",
+        "timestamp_sec": 0.083,
+        "frame_index": 2,
+        "sample_type": "CENTER",
+        "id": "smp_000001",
+        "sample_id": "smp_000001",
+        "frame_path": "/home/wenjt/project/mindsdk-referenceapps/AscendDataForge/data/ops_quality_sample_frames/7822f4c2d0147b6e/smp_000001_2.jpg"
+      },
+      {
+        "segment_id": "seg_0002",
+        "timestamp_sec": 0.334,
+        "frame_index": 8,
+        "sample_type": "CENTER",
+        "id": "smp_000002",
+        "sample_id": "smp_000002",
+        "frame_path": "/home/wenjt/project/mindsdk-referenceapps/AscendDataForge/data/ops_quality_sample_frames/7822f4c2d0147b6e/smp_000002_8.jpg"
+      }
+    ]
+  },
+  "sampling_metrics": {
+    "total_segments": 2,
+    "total_samples": 2,
+    "fps": 23.976,
+    "sample_frames_saved": true
+  },
+  "description_units": [
+    {
+      "segment_id": "seg_0001",
+      "description_text": "The image depicts an animated character sitting at a table with a glass of wine. The character appears to be in a restaurant or a similar setting, as indicated by the background and the table setting. The character is wearing a purple dress and has",
+      "description_scope": "segment:seg_0001",
+      "granularity": "segment",
+      "anchor_refs": {
+        "segment_ids": [
+          "seg_0001"
+        ],
+        "sample_ids": [
+          "smp_000001"
+        ]
+      },
+      "summary_tags": [
+        "segment"
+      ],
+      "description_id": "desc_000001",
+      "description_unit_id": "desc_000001",
+      "id": "desc_000001"
+    },
+    {
+      "segment_id": "seg_0002",
+      "description_text": "The image depicts an animated character holding a glass of champagne. The setting appears to be a dimly lit, possibly upscale restaurant or bar, with a warm, yellowish light source in the background. The character is wearing a purple sleeveless",
+      "description_scope": "segment:seg_0002",
+      "granularity": "segment",
+      "anchor_refs": {
+        "segment_ids": [
+          "seg_0002"
+        ],
+        "sample_ids": [
+          "smp_000002"
+        ]
+      },
+      "summary_tags": [
+        "segment"
+      ],
+      "description_id": "desc_000002",
+      "description_unit_id": "desc_000002",
+      "id": "desc_000002"
+    }
+  ],
+  "description_result": {
+    "description_mode": "SEGMENT_DESCRIPTION",
+    "global_metrics": {
+      "total_segments": 2,
+      "total_samples": 2,
+      "total_description_units": 2
+    },
+    "description_units": [
+      {
+        "segment_id": "seg_0001",
+        "description_text": "The image depicts an animated character sitting at a table with a glass of wine. The character appears to be in a restaurant or a similar setting, as indicated by the background and the table setting. The character is wearing a purple dress and has",
+        "description_scope": "segment:seg_0001",
+        "granularity": "segment",
+        "anchor_refs": {
+          "segment_ids": [
+            "seg_0001"
+          ],
+          "sample_ids": [
+            "smp_000001"
+          ]
+        },
+        "summary_tags": [
+          "segment"
+        ],
+        "description_id": "desc_000001",
+        "description_unit_id": "desc_000001",
+        "id": "desc_000001"
+      },
+      {
+        "segment_id": "seg_0002",
+        "description_text": "The image depicts an animated character holding a glass of champagne. The setting appears to be a dimly lit, possibly upscale restaurant or bar, with a warm, yellowish light source in the background. The character is wearing a purple sleeveless",
+        "description_scope": "segment:seg_0002",
+        "granularity": "segment",
+        "anchor_refs": {
+          "segment_ids": [
+            "seg_0002"
+          ],
+          "sample_ids": [
+            "smp_000002"
+          ]
+        },
+        "summary_tags": [
+          "segment"
+        ],
+        "description_id": "desc_000002",
+        "description_unit_id": "desc_000002",
+        "id": "desc_000002"
+      }
+    ]
+  },
+  "description_mode": "SEGMENT_DESCRIPTION",
+  "description_metrics": {
+    "total_segments": 2,
+    "total_samples": 2,
+    "total_description_units": 2
+  },
+  "temporal_structures": [
+    {
+      "segment_id": "seg_0001",
+      "segment_ids": [
+        "seg_0001"
+      ],
+      "timestamp_range": {
+        "start_sec": 0.0,
+        "end_sec": 6.0
+      },
+      "structure_type": "event_window",
+      "summary": "The image depicts an animated character sitting at a table with a glass of wine. The character appears to be in a restaurant or a similar setting, as indicated by the background and the table setting. The character is wearing a purple dress and has; text: Megamind source video fixture generated by the video ops pipeline for ops-quality assessment.",
+      "precedence_refs": [],
+      "id": "tmp_000001",
+      "temporal_unit_id": "tmp_000001"
+    },
+    {
+      "segment_id": "seg_0002",
+      "segment_ids": [
+        "seg_0002"
+      ],
+      "timestamp_range": {
+        "start_sec": 6.0,
+        "end_sec": 11.261
+      },
+      "structure_type": "event_window",
+      "summary": "The image depicts an animated character holding a glass of champagne. The setting appears to be a dimly lit, possibly upscale restaurant or bar, with a warm, yellowish light source in the background. The character is wearing a purple sleeveless",
+      "precedence_refs": [],
+      "id": "tmp_000002",
+      "temporal_unit_id": "tmp_000002"
+    }
+  ],
+  "temporal_result": {
+    "temporal_mode": "EVENT_WINDOW",
+    "global_metrics": {
+      "total_segments": 2,
+      "total_samples": 2,
+      "total_temporal_structures": 2
+    },
+    "temporal_structures": [
+      {
+        "segment_id": "seg_0001",
+        "segment_ids": [
+          "seg_0001"
+        ],
+        "timestamp_range": {
+          "start_sec": 0.0,
+          "end_sec": 6.0
+        },
+        "structure_type": "event_window",
+        "summary": "The image depicts an animated character sitting at a table with a glass of wine. The character appears to be in a restaurant or a similar setting, as indicated by the background and the table setting. The character is wearing a purple dress and has; text: Megamind source video fixture generated by the video ops pipeline for ops-quality assessment.",
+        "precedence_refs": [],
+        "id": "tmp_000001",
+        "temporal_unit_id": "tmp_000001"
+      },
+      {
+        "segment_id": "seg_0002",
+        "segment_ids": [
+          "seg_0002"
+        ],
+        "timestamp_range": {
+          "start_sec": 6.0,
+          "end_sec": 11.261
+        },
+        "structure_type": "event_window",
+        "summary": "The image depicts an animated character holding a glass of champagne. The setting appears to be a dimly lit, possibly upscale restaurant or bar, with a warm, yellowish light source in the background. The character is wearing a purple sleeveless",
+        "precedence_refs": [],
+        "id": "tmp_000002",
+        "temporal_unit_id": "tmp_000002"
+      }
+    ]
+  },
+  "temporal_mode": "EVENT_WINDOW",
+  "temporal_metrics": {
+    "total_segments": 2,
+    "total_samples": 2,
+    "total_temporal_structures": 2
+  },
+  "scaffold_units": [
+    {
+      "unit_type": "narration_chunk",
+      "temporal_unit_id": "tmp_000001",
+      "scaffold_role": "generation",
+      "segment_ids": [
+        "seg_0001"
+      ],
+      "source_description_ids": [
+        "desc_000001"
+      ],
+      "source_text_signal_ids": [
+        "txt_000001"
+      ],
+      "scaffold_summary": "The image depicts an animated character sitting at a table with a glass of wine. The character appears to be in a restaurant or a similar setting, as indicated by the background and the table setting. The character is wearing a purple dress and has / Megamind source video fixture generated by the video ops pipeline for ops-quality assessment.",
+      "id": "scf_000001",
+      "scaffold_id": "scf_000001"
+    },
+    {
+      "unit_type": "narration_chunk",
+      "temporal_unit_id": "tmp_000002",
+      "scaffold_role": "generation",
+      "segment_ids": [
+        "seg_0002"
+      ],
+      "source_description_ids": [
+        "desc_000002"
+      ],
+      "source_text_signal_ids": [],
+      "scaffold_summary": "The image depicts an animated character holding a glass of champagne. The setting appears to be a dimly lit, possibly upscale restaurant or bar, with a warm, yellowish light source in the background. The character is wearing a purple sleeveless",
+      "id": "scf_000002",
+      "scaffold_id": "scf_000002"
+    }
+  ],
+  "scaffold_result": {
+    "scaffold_mode": "NARRATION_CHUNK",
+    "global_metrics": {
+      "total_description_units": 2,
+      "total_temporal_structures": 2,
+      "total_text_signals": 1,
+      "total_samples": 2,
+      "total_scaffold_units": 2
+    },
+    "scaffold_units": [
+      {
+        "unit_type": "narration_chunk",
+        "temporal_unit_id": "tmp_000001",
+        "scaffold_role": "generation",
+        "segment_ids": [
+          "seg_0001"
+        ],
+        "source_description_ids": [
+          "desc_000001"
+        ],
+        "source_text_signal_ids": [
+          "txt_000001"
+        ],
+        "scaffold_summary": "The image depicts an animated character sitting at a table with a glass of wine. The character appears to be in a restaurant or a similar setting, as indicated by the background and the table setting. The character is wearing a purple dress and has / Megamind source video fixture generated by the video ops pipeline for ops-quality assessment.",
+        "id": "scf_000001",
+        "scaffold_id": "scf_000001"
+      },
+      {
+        "unit_type": "narration_chunk",
+        "temporal_unit_id": "tmp_000002",
+        "scaffold_role": "generation",
+        "segment_ids": [
+          "seg_0002"
+        ],
+        "source_description_ids": [
+          "desc_000002"
+        ],
+        "source_text_signal_ids": [],
+        "scaffold_summary": "The image depicts an animated character holding a glass of champagne. The setting appears to be a dimly lit, possibly upscale restaurant or bar, with a warm, yellowish light source in the background. The character is wearing a purple sleeveless",
+        "id": "scf_000002",
+        "scaffold_id": "scf_000002"
+      }
+    ]
+  },
+  "scaffold_mode": "NARRATION_CHUNK",
+  "scaffold_metrics": {
+    "total_description_units": 2,
+    "total_temporal_structures": 2,
+    "total_text_signals": 1,
+    "total_samples": 2,
+    "total_scaffold_units": 2
+  },
+  "qae_triplets": [
+    {
+      "scaffold_id": "scf_000001",
+      "source_qa_draft_id": "",
+      "question": "",
+      "answer": "The image depicts an animated character sitting at a table with a glass of wine. The character appears to be in a restaurant or a similar setting, as indicated by the background and the table setting. The character is wearing a purple dress and has / Megamind source video fixture generated by the video ops pipeline for ops-quality assessment.",
+      "evidence_refs": {
+        "text": {
+          "description_ids": [],
+          "text_signal_ids": [],
+          "evidence_unit_ids": []
+        },
+        "image": {
+          "frame_refs": [],
+          "sample_ids": [],
+          "frame_paths": []
+        },
+        "temporal": {
+          "temporal_unit_ids": [
+            "tmp_000001",
+            "tmp_000002"
+          ]
+        }
+      },
+      "triplet_type": "single_hop",
+      "grounding_level": "strong_grounded",
+      "materialization_mode": "QA_FIRST_GROUNDING",
+      "id": "tri_000001",
+      "triplet_id": "tri_000001"
+    },
+    {
+      "scaffold_id": "scf_000002",
+      "source_qa_draft_id": "",
+      "question": "",
+      "answer": "The image depicts an animated character holding a glass of champagne. The setting appears to be a dimly lit, possibly upscale restaurant or bar, with a warm, yellowish light source in the background. The character is wearing a purple sleeveless",
+      "evidence_refs": {
+        "text": {
+          "description_ids": [],
+          "text_signal_ids": [],
+          "evidence_unit_ids": []
+        },
+        "image": {
+          "frame_refs": [],
+          "sample_ids": [],
+          "frame_paths": []
+        },
+        "temporal": {
+          "temporal_unit_ids": [
+            "tmp_000001",
+            "tmp_000002"
+          ]
+        }
+      },
+      "triplet_type": "single_hop",
+      "grounding_level": "strong_grounded",
+      "materialization_mode": "QA_FIRST_GROUNDING",
+      "id": "tri_000002",
+      "triplet_id": "tri_000002"
+    }
+  ],
+  "materialization_result": {
+    "materialization_mode": "QA_FIRST_GROUNDING",
+    "global_metrics": {
+      "total_scaffold_units": 2,
+      "total_triplets": 2
+    },
+    "qae_triplets": [
+      {
+        "scaffold_id": "scf_000001",
+        "source_qa_draft_id": "",
+        "question": "",
+        "answer": "The image depicts an animated character sitting at a table with a glass of wine. The character appears to be in a restaurant or a similar setting, as indicated by the background and the table setting. The character is wearing a purple dress and has / Megamind source video fixture generated by the video ops pipeline for ops-quality assessment.",
+        "evidence_refs": {
+          "text": {
+            "description_ids": [],
+            "text_signal_ids": [],
+            "evidence_unit_ids": []
+          },
+          "image": {
+            "frame_refs": [],
+            "sample_ids": [],
+            "frame_paths": []
+          },
+          "temporal": {
+            "temporal_unit_ids": [
+              "tmp_000001",
+              "tmp_000002"
+            ]
+          }
+        },
+        "triplet_type": "single_hop",
+        "grounding_level": "strong_grounded",
+        "materialization_mode": "QA_FIRST_GROUNDING",
+        "id": "tri_000001",
+        "triplet_id": "tri_000001"
+      },
+      {
+        "scaffold_id": "scf_000002",
+        "source_qa_draft_id": "",
+        "question": "",
+        "answer": "The image depicts an animated character holding a glass of champagne. The setting appears to be a dimly lit, possibly upscale restaurant or bar, with a warm, yellowish light source in the background. The character is wearing a purple sleeveless",
+        "evidence_refs": {
+          "text": {
+            "description_ids": [],
+            "text_signal_ids": [],
+            "evidence_unit_ids": []
+          },
+          "image": {
+            "frame_refs": [],
+            "sample_ids": [],
+            "frame_paths": []
+          },
+          "temporal": {
+            "temporal_unit_ids": [
+              "tmp_000001",
+              "tmp_000002"
+            ]
+          }
+        },
+        "triplet_type": "single_hop",
+        "grounding_level": "strong_grounded",
+        "materialization_mode": "QA_FIRST_GROUNDING",
+        "id": "tri_000002",
+        "triplet_id": "tri_000002"
+      }
+    ]
+  },
+  "materialization_mode": "QA_FIRST_GROUNDING",
+  "materialization_metrics": {
+    "total_scaffold_units": 2,
+    "total_triplets": 2
+  },
+  "text_signals": [
+    {
+      "id": "txt_000001",
+      "text_signal_id": "txt_000001",
+      "segment_id": "seg_0001",
+      "text": "Megamind source video fixture generated by the video ops pipeline for ops-quality assessment.",
+      "signal_type": "fixture_note"
+    }
+  ]
+}

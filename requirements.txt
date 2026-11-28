@@ -1,0 +1,22 @@
+# 核心依赖
+ray[data]>=2.0.0
+numpy>=1.21.0
+pydantic>=1.8.0
+
+# 配置文件处理
+PyYAML>=6.0
+jsonschema>=4.0.0
+
+# 图像处理
+Pillow>=8.0.0
+
+# 音频/视频处理（基础库）
+librosa>=0.9.0
+opencv-python>=4.5.0
+
+# 其他辅助库
+tqdm>=4.60.0
+
+# 文本质量评估（text_reference_edit_similarity 指标依赖，未安装时该指标自动跳过）
+nltk>=3.9,<4
+rapidfuzz>=3.0.0
